@@ -50,20 +50,110 @@ footer{border-top:1px solid #ffffff12;padding:22px 0 35px;color:#78819f;font-siz
 </main>
 <footer class="wrap"><span>© 2026 Instareel.downloder</span><span>Built for responsible video access</span></footer>
 <script>
-const input=document.getElementById('url'), statusBox=document.getElementById('status');
-document.getElementById('check').addEventListener('click',()=>{
- const raw=input.value.trim(); statusBox.style.display='block';
- if(!raw){statusBox.textContent='Please paste a video link first.';return;}
- let u; try{u=new URL(raw)}catch{statusBox.textContent='That link does not look valid. Please paste the full https:// URL.';return;}
- if(!['http:','https:'].includes(u.protocol)){statusBox.textContent='Please use a standard http or https link.';return;}
- const host=u.hostname.toLowerCase().replace(/^www\./,'');
- let platform='';
- if(host==='instagram.com'||host.endsWith('.instagram.com'))platform='Instagram';
- else if(host==='youtube.com'||host.endsWith('.youtube.com')||host==='youtu.be')platform='YouTube';
- else if(host==='facebook.com'||host.endsWith('.facebook.com')||host==='fb.watch')platform='Facebook';
- if(platform){statusBox.textContent=platform+' link detected. Downloading is not connected in this starter version. The next step is an approved, rights-respecting integration.';}
- else{statusBox.textContent='Link received. This starter page does not download remote social-media links or arbitrary files.';}
+
+<script>
+const input = document.getElementById('url');
+const statusBox = document.getElementById('status');
+const checkBtn = document.getElementById('check');
+
+checkBtn.addEventListener('click', () => {
+  const raw = input.value.trim();
+  statusBox.style.display = 'block';
+
+  if (!raw) {
+    statusBox.textContent = 'Please paste a video link first.';
+    return;
+  }
+
+  let u;
+
+  try {
+    u = new URL(raw);
+  } catch {
+    statusBox.textContent = 'Invalid link. Please enter a valid URL.';
+    return;
+  }
+
+  if (!['http:', 'https:'].includes(u.protocol)) {
+    statusBox.textContent = 'Please enter a valid HTTPS or HTTP link.';
+    return;
+  }
+
+  const host = u.hostname.toLowerCase().replace(/^www\./, '');
+
+  let platform = '';
+
+  if (host === 'instagram.com' || host.endsWith('.instagram.com')) {
+    platform = 'Instagram';
+  } else if (
+    host === 'youtube.com' ||
+    host.endsWith('.youtube.com') ||
+    host === 'youtu.be'
+  ) {
+    platform = 'YouTube';
+  } else if (
+    host === 'facebook.com' ||
+    host.endsWith('.facebook.com') ||
+    host === 'fb.watch'
+  ) {
+    platform = 'Facebook';
+  }
+
+  let preview = document.getElementById('video-preview');
+
+  if (!preview) {
+    preview = document.createElement('div');
+    preview.id = 'video-preview';
+    statusBox.after(preview);
+  }
+
+  preview.innerHTML = '';
+
+  if (platform) {
+    statusBox.textContent =
+      platform + ' link detected. Direct downloading is not available. Open the original post to watch it.';
+
+    const link = document.createElement('a');
+    link.href = u.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Open ' + platform + ' video';
+
+    link.style.cssText =
+      'display:inline-block;margin:15px 5px;padding:13px 20px;background:#7957ed;color:white;border-radius:12px;text-decoration:none;font-weight:bold';
+
+    preview.appendChild(link);
+    return;
+  }
+
+  if (/\.(mp4|webm|ogg|mov)$/i.test(u.pathname)) {
+    statusBox.textContent = 'Direct video link detected. Preview is ready.';
+
+    const video = document.createElement('video');
+    video.src = u.href;
+    video.controls = true;
+    video.playsInline = true;
+    video.style.cssText =
+      'width:100%;max-width:650px;border-radius:15px;margin-top:15px;background:#000';
+
+    preview.appendChild(video);
+
+    const download = document.createElement('a');
+    download.href = u.href;
+    download.download = 'instareel-video';
+    download.textContent = '⬇ Download Video';
+
+    download.style.cssText =
+      'display:block;text-align:center;margin:15px 0;padding:15px;background:linear-gradient(135deg,#8b5cf6,#6366f1);color:white;border-radius:12px;text-decoration:none;font-weight:bold';
+
+    preview.appendChild(download);
+  } else {
+    statusBox.textContent =
+      'Link received. Please use a direct video file URL ending in MP4, WEBM or MOV for preview.';
+  }
 });
-input.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('check').click()});
+
+input.addEventListener('keydown', e => {
+  if (e.key === 'Enter') checkBtn.click();
+});
 </script>
-</body></html>
