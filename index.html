@@ -3,187 +3,185 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090b16">
-<title>Instareel Downloader — Video Toolkit</title>
-
+<title>Instareel Downloader - MP4 Toolkit</title>
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- background:#090b16;
- color:#f6f7ff;
- font-family:Arial,sans-serif;
- padding:25px 16px;
+ margin:0;padding:25px 16px;background:#090b16;
+ color:#f6f7ff;font-family:Arial,sans-serif;
 }
-.container{max-width:720px;margin:auto;text-align:center}
-.logo{font-size:22px;font-weight:bold;color:#a78bfa;margin:20px}
-h1{font-size:clamp(35px,8vw,62px);line-height:1.12;margin:55px 0 20px}
-.gradient{
- background:linear-gradient(90deg,#a78bfa,#55d9ed);
- color:transparent;background-clip:text;
-}
-.subtitle{color:#aab1c8;font-size:18px;line-height:1.7}
+.container{max-width:700px;margin:auto;text-align:center}
+.logo{font-size:22px;color:#a78bfa;font-weight:bold;margin:20px}
+h1{font-size:clamp(34px,8vw,55px);margin-top:55px}
+.gradient{background:linear-gradient(90deg,#a78bfa,#55d9ed);color:transparent;background-clip:text}
+.subtitle{color:#aab1c8;line-height:1.7}
 .panel{
  background:#11182c;border:1px solid #343b59;
- border-radius:25px;padding:22px;margin-top:35px;
+ border-radius:22px;padding:22px;margin-top:30px;
 }
-input{
- width:100%;padding:19px;border-radius:13px;
- border:1px solid #414766;background:#090f20;
- color:white;font-size:16px;outline:none;
+input[type=url]{
+ width:100%;padding:17px;background:#090f20;
+ border:1px solid #414766;border-radius:12px;
+ color:white;font-size:15px;
 }
-button,.open{
- border:0;border-radius:13px;padding:17px 20px;
- font-size:16px;font-weight:bold;cursor:pointer;
+button{
+ border:0;border-radius:12px;padding:16px 20px;
  background:linear-gradient(110deg,#9255ed,#625cf4);
- color:white;text-decoration:none;display:inline-block;
+ color:white;font-weight:bold;font-size:15px;cursor:pointer;
 }
-.main-btn{width:100%;margin-top:16px}
-.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
-.secondary{background:#202944}
-#status{
- display:none;text-align:left;background:#202944;
- color:#dce3ff;padding:18px;border-radius:15px;
- margin-top:20px;line-height:1.6;overflow-wrap:anywhere;
+.main{width:100%;margin-top:13px}
+.upload{
+ display:block;padding:17px;border:1px dashed #747da5;
+ border-radius:12px;margin-top:20px;color:#c9d0ec;
+ cursor:pointer;
 }
-#preview{display:none;width:100%;margin-top:18px;border-radius:15px}
-.tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:35px}
-.tag{padding:12px 17px;border:1px solid #343b59;border-radius:30px;color:#c4c9dc}
-.note{font-size:13px;color:#929bb6;line-height:1.6;margin-top:30px}
+.upload input{display:none}
+video{display:none;width:100%;margin-top:20px;border-radius:12px;background:#000}
+#status{display:none;text-align:left;padding:15px;background:#202944;border-radius:12px;margin-top:18px;line-height:1.6;overflow-wrap:anywhere}
+.actions{display:none;gap:10px;flex-wrap:wrap;margin-top:15px}
+.actions button{flex:1}
+.secondary{background:#293451}
+.note{font-size:13px;color:#929bb6;line-height:1.7;margin-top:25px}
 </style>
 </head>
-
 <body>
 <div class="container">
-
 <div class="logo">✦ INSTAREEL.DOWNLOADER</div>
-
-<h1>Save videos.<br><span class="gradient">Keep the moments.</span></h1>
-
-<p class="subtitle">
-A clean and simple place to manage your video links.
-Paste a link below to check supported options.
-</p>
+<h1>MP4 <span class="gradient">Downloader</span></h1>
+<p class="subtitle">Preview and download your video files easily.</p>
 
 <div class="panel">
+<h3>Download from MP4 URL</h3>
+<input type="url" id="url" placeholder="Paste direct MP4 video URL">
+<button class="main" onclick="loadURL()">Check & Preview</button>
 
-<input id="url" type="url" placeholder="Paste your video link here">
+<hr style="border-color:#343b59;margin:25px 0">
 
-<button class="main-btn" onclick="checkLink()">Check link →</button>
+<h3>Or select video from your phone</h3>
+<label class="upload">
+📁 Choose MP4 Video
+<input type="file" id="file" accept="video/mp4,video/webm,video/ogg,video/quicktime">
+</label>
 
 <div id="status"></div>
+<video id="player" controls playsinline></video>
 
-<video id="preview" controls playsinline></video>
-
-<div class="actions" id="actions" style="display:none">
-<button class="secondary" onclick="copyLink()">Copy Link</button>
-<a class="open" id="download" download="my-video.mp4">Download MP4 ↓</a>
+<div class="actions" id="actions">
+<button onclick="downloadVideo()">⬇ Download Video</button>
+<button class="secondary" onclick="copyURL()">Copy Link</button>
 </div>
-
-</div>
-
-<div class="tags">
-<span class="tag">◎ Instagram</span>
-<span class="tag">▶ YouTube</span>
-<span class="tag">f Facebook</span>
 </div>
 
 <p class="note">
-Use this tool for videos you own or have permission to download.
-Social media links open the original post. Direct MP4 links can be previewed and downloaded.
+Only use videos you own or have permission to download.
+Remote MP4 downloads depend on the video server's permissions.
+Selected local videos stay on your device.
 </p>
-
 </div>
 
 <script>
-const input = document.getElementById("url");
-const statusBox = document.getElementById("status");
-const preview = document.getElementById("preview");
-const actions = document.getElementById("actions");
-const download = document.getElementById("download");
+const urlInput=document.getElementById("url");
+const fileInput=document.getElementById("file");
+const player=document.getElementById("player");
+const statusBox=document.getElementById("status");
+const actions=document.getElementById("actions");
 
-function showMessage(message){
+let currentURL="";
+let localFile=null;
+let objectURL="";
+
+function message(text){
  statusBox.style.display="block";
- statusBox.textContent=message;
+ statusBox.textContent=text;
 }
 
-function checkLink(){
- const value=input.value.trim();
-
- statusBox.style.display="none";
- preview.style.display="none";
- preview.removeAttribute("src");
+function reset(){
+ player.pause();
+ player.removeAttribute("src");
+ player.load();
+ player.style.display="none";
  actions.style.display="none";
-
- if(!value){
-  showMessage("Please paste a video link first.");
-  return;
+ statusBox.style.display="none";
+ currentURL="";
+ localFile=null;
+ if(objectURL){
+  URL.revokeObjectURL(objectURL);
+  objectURL="";
  }
+}
+
+function loadURL(){
+ reset();
+ const value=urlInput.value.trim();
+ if(!value){message("Please paste an MP4 URL.");return;}
 
  let parsed;
- try{
-  parsed=new URL(value);
- }catch(e){
-  showMessage("Please enter a valid URL.");
-  return;
+ try{parsed=new URL(value);}catch(e){
+  message("Please enter a valid URL.");return;
  }
 
  if(!["http:","https:"].includes(parsed.protocol)){
-  showMessage("Only HTTP and HTTPS links are supported.");
-  return;
+  message("Only HTTP and HTTPS links are supported.");return;
  }
 
- const host=parsed.hostname.toLowerCase().replace(/^www\./,"");
-
- if(host==="instagram.com" || host.endsWith(".instagram.com")){
-  showMessage("Instagram link detected. Open the original post to watch it.");
-  addOpenButton(parsed.href,"Open Instagram video");
-  return;
+ if(!/\.(mp4|webm|ogg|mov)$/i.test(parsed.pathname)){
+  message("This does not look like a direct video file URL.");return;
  }
 
- if(host==="youtube.com" || host==="youtu.be" || host.endsWith(".youtube.com")){
-  showMessage("YouTube link detected. Open the original video on YouTube.");
-  addOpenButton(parsed.href,"Open YouTube video");
-  return;
- }
-
- if(host==="facebook.com" || host.endsWith(".facebook.com") || host==="fb.watch"){
-  showMessage("Facebook link detected. Open the original post on Facebook.");
-  addOpenButton(parsed.href,"Open Facebook video");
-  return;
- }
-
- if(/\.(mp4|webm|ogg|mov)$/i.test(parsed.pathname)){
-  preview.src=parsed.href;
-  preview.style.display="block";
-  download.href=parsed.href;
-  actions.style.display="flex";
-  showMessage("Direct video link detected. Preview your video or download it if permitted by the source.");
-  return;
- }
-
- showMessage("Unsupported link. Please enter a supported social media link or direct video file URL.");
+ currentURL=parsed.href;
+ player.src=currentURL;
+ player.style.display="block";
+ actions.style.display="flex";
+ message("Video link added. Try playing the preview. Download availability depends on the server.");
+ player.onerror=()=>message("Preview failed. The server may block video playback or require access permission.");
 }
 
-function addOpenButton(url,label){
- const a=document.createElement("a");
- a.href=url;
- a.target="_blank";
- a.rel="noopener noreferrer";
- a.className="open";
- a.style.marginTop="15px";
- a.textContent=label;
- statusBox.appendChild(document.createElement("br"));
- statusBox.appendChild(a);
+fileInput.addEventListener("change",()=>{
+ reset();
+ const file=fileInput.files[0];
+ if(!file)return;
+
+ if(!file.type.startsWith("video/")){
+  message("Please select a video file.");return;
+ }
+
+ localFile=file;
+ objectURL=URL.createObjectURL(file);
+ player.src=objectURL;
+ player.style.display="block";
+ actions.style.display="flex";
+ message("Video selected successfully. You can preview or download it.");
+});
+
+function downloadVideo(){
+ if(localFile){
+  const link=document.createElement("a");
+  link.href=objectURL;
+  link.download=localFile.name;
+  link.click();
+  return;
+ }
+
+ if(currentURL){
+  const link=document.createElement("a");
+  link.href=currentURL;
+  link.download="my-video.mp4";
+  link.target="_blank";
+  link.rel="noopener noreferrer";
+  link.click();
+ }
 }
 
-async function copyLink(){
+async function copyURL(){
+ const value=currentURL || (localFile ? localFile.name : "");
+ if(!value){message("Nothing to copy.");return;}
  try{
-  await navigator.clipboard.writeText(input.value.trim());
-  showMessage("Link copied successfully!");
+  await navigator.clipboard.writeText(value);
+  message("Copied successfully!");
  }catch(e){
-  showMessage("Copy is not available in this browser. Please copy the link manually.");
+  message("Copy not available. Please copy manually.");
  }
 }
 </script>
