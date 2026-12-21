@@ -5,436 +5,187 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090b16">
-<title>Instareel.downloder — Video Toolkit</title>
+<title>Instareel Downloader — Video Toolkit</title>
 
 <style>
-:root {
-  --bg:#090b16;
-  --text:#f6f7ff;
-  --muted:#9aa3bf;
-  --line:#262d49;
-  --purple:#8b5cf6;
-  --cyan:#22d3ee;
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#090b16;
+ color:#f6f7ff;
+ font-family:Arial,sans-serif;
+ padding:25px 16px;
 }
-
-* { box-sizing:border-box; }
-
-body {
-  margin:0;
-  background:radial-gradient(ellipse at 50% -20%,#30215d 0,transparent 48%),var(--bg);
-  color:var(--text);
-  font-family:Arial,system-ui,sans-serif;
-  min-height:100vh;
+.container{max-width:720px;margin:auto;text-align:center}
+.logo{font-size:22px;font-weight:bold;color:#a78bfa;margin:20px}
+h1{font-size:clamp(35px,8vw,62px);line-height:1.12;margin:55px 0 20px}
+.gradient{
+ background:linear-gradient(90deg,#a78bfa,#55d9ed);
+ color:transparent;background-clip:text;
 }
-
-.wrap {
-  width:min(100% - 36px,1000px);
-  margin:auto;
+.subtitle{color:#aab1c8;font-size:18px;line-height:1.7}
+.panel{
+ background:#11182c;border:1px solid #343b59;
+ border-radius:25px;padding:22px;margin-top:35px;
 }
-
-.nav {
-  height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  border-bottom:1px solid #ffffff12;
+input{
+ width:100%;padding:19px;border-radius:13px;
+ border:1px solid #414766;background:#090f20;
+ color:white;font-size:16px;outline:none;
 }
-
-.brand { font-weight:850; font-size:19px; }
-.brand span { color:#a78bfa; }
-
-.pill {
-  border:1px solid #ffffff20;
-  border-radius:99px;
-  padding:8px 13px;
-  color:#c7cbe0;
-  font-size:12px;
+button,.open{
+ border:0;border-radius:13px;padding:17px 20px;
+ font-size:16px;font-weight:bold;cursor:pointer;
+ background:linear-gradient(110deg,#9255ed,#625cf4);
+ color:white;text-decoration:none;display:inline-block;
 }
-
-.hero {
-  text-align:center;
-  padding:65px 0 38px;
+.main-btn{width:100%;margin-top:16px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.secondary{background:#202944}
+#status{
+ display:none;text-align:left;background:#202944;
+ color:#dce3ff;padding:18px;border-radius:15px;
+ margin-top:20px;line-height:1.6;overflow-wrap:anywhere;
 }
-
-.eyebrow {
-  display:inline-block;
-  color:#c4b5fd;
-  background:#8b5cf61c;
-  border:1px solid #8b5cf644;
-  border-radius:99px;
-  padding:9px 14px;
-  font-size:12px;
-  font-weight:bold;
-}
-
-h1 {
-  font-size:clamp(37px,7vw,65px);
-  line-height:1.05;
-  letter-spacing:-2px;
-  margin:22px 0 16px;
-}
-
-.gradient {
-  background:linear-gradient(90deg,#c4b5fd,#67e8f9);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-
-.sub {
-  max-width:590px;
-  margin:auto;
-  color:var(--muted);
-  line-height:1.7;
-  font-size:15px;
-}
-
-.box {
-  max-width:720px;
-  margin:32px auto 0;
-  padding:10px;
-  background:#12172b;
-  border:1px solid #343957;
-  border-radius:20px;
-}
-
-.inputrow { display:flex; gap:10px; }
-
-.inputrow input {
-  min-width:0;
-  flex:1;
-  background:transparent;
-  border:0;
-  outline:0;
-  color:white;
-  padding:17px 15px;
-  font-size:14px;
-}
-
-.inputrow input::placeholder { color:#78819f; }
-
-button {
-  border:0;
-  cursor:pointer;
-  font-weight:bold;
-}
-
-.go {
-  background:linear-gradient(135deg,#8b5cf6,#6366f1);
-  color:white;
-  padding:0 24px;
-  border-radius:13px;
-  min-height:52px;
-}
-
-.platforms {
-  display:flex;
-  justify-content:center;
-  gap:10px;
-  flex-wrap:wrap;
-  margin:19px 0 0;
-}
-
-.platform {
-  font-size:12px;
-  color:#c2c8dc;
-  border:1px solid var(--line);
-  background:#101427;
-  border-radius:99px;
-  padding:9px 13px;
-}
-
-.status {
-  display:none;
-  text-align:left;
-  margin:12px 5px 3px;
-  padding:13px 15px;
-  border-radius:12px;
-  background:#1b2440;
-  color:#dce5ff;
-  font-size:13px;
-  line-height:1.55;
-}
-
-.section { padding:42px 0; }
-
-.section h2 {
-  text-align:center;
-  font-size:25px;
-}
-
-.lead {
-  text-align:center;
-  color:var(--muted);
-  font-size:13px;
-  margin-bottom:25px;
-}
-
-.grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:14px;
-}
-
-.card {
-  padding:21px;
-  border-radius:17px;
-  border:1px solid var(--line);
-  background:linear-gradient(145deg,#151a30,#0f1324);
-}
-
-.ico {
-  font-size:25px;
-  margin-bottom:14px;
-}
-
-.card h3 { font-size:15px; }
-
-.card p {
-  font-size:12px;
-  line-height:1.65;
-  color:var(--muted);
-}
-
-.note {
-  max-width:720px;
-  margin:10px auto 45px;
-  border:1px solid #fbbf2438;
-  background:#fbbf240d;
-  border-radius:14px;
-  padding:15px;
-  color:#d7d4c7;
-  font-size:12px;
-  line-height:1.65;
-}
-
-footer {
-  border-top:1px solid #ffffff12;
-  padding:22px 0 35px;
-  color:#78819f;
-  font-size:11px;
-  display:flex;
-  justify-content:space-between;
-  flex-wrap:wrap;
-}
-
-#video-preview { margin-top:15px; }
-
-#video-preview video {
-  width:100%;
-  max-width:650px;
-  border-radius:15px;
-  background:#000;
-}
-
-.download {
-  display:block;
-  text-align:center;
-  margin:15px 0;
-  padding:15px;
-  background:linear-gradient(135deg,#8b5cf6,#6366f1);
-  color:white;
-  border-radius:12px;
-  text-decoration:none;
-  font-weight:bold;
-}
-
-@media(max-width:650px) {
-  .inputrow { flex-direction:column; }
-  .go { width:100%; }
-  .grid { grid-template-columns:1fr; }
-  h1 { letter-spacing:-1px; }
-}
+#preview{display:none;width:100%;margin-top:18px;border-radius:15px}
+.tags{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:35px}
+.tag{padding:12px 17px;border:1px solid #343b59;border-radius:30px;color:#c4c9dc}
+.note{font-size:13px;color:#929bb6;line-height:1.6;margin-top:30px}
 </style>
 </head>
 
 <body>
+<div class="container">
 
-<header class="wrap nav">
-  <div class="brand">instareel<span>.downloder</span></div>
-  <div class="pill">FREE • SIMPLE • FAST</div>
-</header>
+<div class="logo">✦ INSTAREEL.DOWNLOADER</div>
 
-<main class="wrap">
+<h1>Save videos.<br><span class="gradient">Keep the moments.</span></h1>
 
-<section class="hero">
+<p class="subtitle">
+A clean and simple place to manage your video links.
+Paste a link below to check supported options.
+</p>
 
-  <div class="eyebrow">✦ YOUR VIDEO TOOLKIT</div>
+<div class="panel">
 
-  <h1>
-    Save videos.<br>
-    <span class="gradient">Keep the moments.</span>
-  </h1>
+<input id="url" type="url" placeholder="Paste your video link here">
 
-  <p class="sub">
-    A clean and simple place to manage video links.
-    Paste a link below to check supported options.
-  </p>
+<button class="main-btn" onclick="checkLink()">Check link →</button>
 
-  <div class="box">
-    <div class="inputrow">
-      <input id="url" type="url"
-      placeholder="Paste your video link..."
-      aria-label="Video URL">
+<div id="status"></div>
 
-      <button class="go" id="check">Check link →</button>
-    </div>
+<video id="preview" controls playsinline></video>
 
-    <div class="status" id="status" role="status"></div>
-  </div>
-
-  <div class="platforms">
-    <span class="platform">◎ Instagram</span>
-    <span class="platform">▶ YouTube</span>
-    <span class="platform">f Facebook</span>
-  </div>
-
-</section>
-
-<section class="section">
-
-  <h2>Made for quick access</h2>
-
-  <p class="lead">
-    A lightweight interface that works across your devices.
-  </p>
-
-  <div class="grid">
-
-    <article class="card">
-      <div class="ico">⚡</div>
-      <h3>Simple workflow</h3>
-      <p>Paste a video link and check available options.</p>
-    </article>
-
-    <article class="card">
-      <div class="ico">📱</div>
-      <h3>Mobile friendly</h3>
-      <p>Responsive design for phones, tablets and desktops.</p>
-    </article>
-
-    <article class="card">
-      <div class="ico">🔒</div>
-      <h3>Respect creators</h3>
-      <p>Use content you own or have permission to save.</p>
-    </article>
-
-  </div>
-</section>
-
-<div class="note">
-  <strong>Important:</strong>
-  Instagram, YouTube and Facebook links cannot be downloaded
-  directly by this starter website. Use official export tools
-  or authorized sources. Direct video-file preview is supported.
+<div class="actions" id="actions" style="display:none">
+<button class="secondary" onclick="copyLink()">Copy Link</button>
+<a class="open" id="download" download="my-video.mp4">Download MP4 ↓</a>
 </div>
 
-</main>
+</div>
 
-<footer class="wrap">
-  <span>© 2026 Instareel.downloder</span>
-  <span>Built for responsible video access</span>
-</footer>
+<div class="tags">
+<span class="tag">◎ Instagram</span>
+<span class="tag">▶ YouTube</span>
+<span class="tag">f Facebook</span>
+</div>
+
+<p class="note">
+Use this tool for videos you own or have permission to download.
+Social media links open the original post. Direct MP4 links can be previewed and downloaded.
+</p>
+
+</div>
 
 <script>
-const input = document.getElementById('url');
-const statusBox = document.getElementById('status');
-const checkBtn = document.getElementById('check');
+const input = document.getElementById("url");
+const statusBox = document.getElementById("status");
+const preview = document.getElementById("preview");
+const actions = document.getElementById("actions");
+const download = document.getElementById("download");
 
-checkBtn.addEventListener('click', () => {
-  const raw = input.value.trim();
+function showMessage(message){
+ statusBox.style.display="block";
+ statusBox.textContent=message;
+}
 
-  statusBox.style.display = 'block';
+function checkLink(){
+ const value=input.value.trim();
 
-  const oldPreview = document.getElementById('video-preview');
-  if (oldPreview) oldPreview.remove();
+ statusBox.style.display="none";
+ preview.style.display="none";
+ preview.removeAttribute("src");
+ actions.style.display="none";
 
-  if (!raw) {
-    statusBox.textContent = 'Please paste a video link first.';
-    return;
-  }
+ if(!value){
+  showMessage("Please paste a video link first.");
+  return;
+ }
 
-  let u;
+ let parsed;
+ try{
+  parsed=new URL(value);
+ }catch(e){
+  showMessage("Please enter a valid URL.");
+  return;
+ }
 
-  try {
-    u = new URL(raw);
-  } catch {
-    statusBox.textContent = 'Invalid link. Please enter a valid URL.';
-    return;
-  }
+ if(!["http:","https:"].includes(parsed.protocol)){
+  showMessage("Only HTTP and HTTPS links are supported.");
+  return;
+ }
 
-  if (!['http:', 'https:'].includes(u.protocol)) {
-    statusBox.textContent = 'Please enter a valid link.';
-    return;
-  }
+ const host=parsed.hostname.toLowerCase().replace(/^www\./,"");
 
-  const host = u.hostname.toLowerCase().replace(/^www\./, '');
+ if(host==="instagram.com" || host.endsWith(".instagram.com")){
+  showMessage("Instagram link detected. Open the original post to watch it.");
+  addOpenButton(parsed.href,"Open Instagram video");
+  return;
+ }
 
-  let platform = '';
+ if(host==="youtube.com" || host==="youtu.be" || host.endsWith(".youtube.com")){
+  showMessage("YouTube link detected. Open the original video on YouTube.");
+  addOpenButton(parsed.href,"Open YouTube video");
+  return;
+ }
 
-  if (host === 'instagram.com' || host.endsWith('.instagram.com')) {
-    platform = 'Instagram';
-  } else if (
-    host === 'youtube.com' ||
-    host.endsWith('.youtube.com') ||
-    host === 'youtu.be'
-  ) {
-    platform = 'YouTube';
-  } else if (
-    host === 'facebook.com' ||
-    host.endsWith('.facebook.com') ||
-    host === 'fb.watch'
-  ) {
-    platform = 'Facebook';
-  }
+ if(host==="facebook.com" || host.endsWith(".facebook.com") || host==="fb.watch"){
+  showMessage("Facebook link detected. Open the original post on Facebook.");
+  addOpenButton(parsed.href,"Open Facebook video");
+  return;
+ }
 
-  const preview = document.createElement('div');
-  preview.id = 'video-preview';
-  statusBox.after(preview);
+ if(/\.(mp4|webm|ogg|mov)$/i.test(parsed.pathname)){
+  preview.src=parsed.href;
+  preview.style.display="block";
+  download.href=parsed.href;
+  actions.style.display="flex";
+  showMessage("Direct video link detected. Preview your video or download it if permitted by the source.");
+  return;
+ }
 
-  if (platform) {
-    statusBox.textContent =
-      platform + ' link detected. Open the original post to watch it.';
+ showMessage("Unsupported link. Please enter a supported social media link or direct video file URL.");
+}
 
-    const link = document.createElement('a');
-    link.href = u.href;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.textContent = 'Open ' + platform + ' video';
-    link.style.cssText =
-      'display:inline-block;margin:15px 5px;padding:13px 20px;background:#7957ed;color:white;border-radius:12px;text-decoration:none;font-weight:bold';
+function addOpenButton(url,label){
+ const a=document.createElement("a");
+ a.href=url;
+ a.target="_blank";
+ a.rel="noopener noreferrer";
+ a.className="open";
+ a.style.marginTop="15px";
+ a.textContent=label;
+ statusBox.appendChild(document.createElement("br"));
+ statusBox.appendChild(a);
+}
 
-    preview.appendChild(link);
-    return;
-  }
-
-  if (/\.(mp4|webm|ogg|mov)$/i.test(u.pathname)) {
-    statusBox.textContent = 'Direct video link detected. Preview is ready.';
-
-    const video = document.createElement('video');
-    video.src = u.href;
-    video.controls = true;
-    video.playsInline = true;
-
-    preview.appendChild(video);
-
-    const download = document.createElement('a');
-    download.href = u.href;
-    download.download = 'instareel-video';
-    download.textContent = '⬇ Download Video';
-    download.className = 'download';
-
-    preview.appendChild(download);
-  } else {
-    statusBox.textContent =
-      'Link received. Use a direct video file URL ending in MP4, WEBM or MOV for preview.';
-  }
-});
-
-input.addEventListener('keydown', e => {
-  if (e.key === 'Enter') checkBtn.click();
-});
+async function copyLink(){
+ try{
+  await navigator.clipboard.writeText(input.value.trim());
+  showMessage("Link copied successfully!");
+ }catch(e){
+  showMessage("Copy is not available in this browser. Please copy the link manually.");
+ }
+}
 </script>
-
 </body>
 </html>
